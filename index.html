@@ -89,7 +89,7 @@ html:not(.gl) .drop{background:#fff2;box-shadow:inset 0 0 0 1px #fff8}
 .bar button:hover::before{background:var(--fill)}
 .bar svg{grid-area:1/1;width:10px;stroke:#fff;stroke-width:2;z-index:1}
 .bar h2{font-size:17px;letter-spacing:-.02em;line-height:44px;flex:1;text-align:center;margin-right:56px}
-.body{padding:8px 26px 28px;max-height:min(440px,100svh - 250px);overflow:auto;overscroll-behavior:contain}
+.body{padding:8px 26px 28px;max-height:min(520px,100svh - 230px);overflow:auto;overscroll-behavior:contain}
 .body p{font-size:18px}.body p+p{margin-top:12px}
 .body .big{font-size:clamp(24px,3vw,32px);line-height:1.18;font-weight:600;letter-spacing:-.03em}
 .rows a{display:flex;align-items:center;gap:16px;padding:12px;margin-inline:-12px;border-radius:20px;text-decoration:none}
@@ -112,6 +112,14 @@ html:not(.gl) .drop{background:#fff2;box-shadow:inset 0 0 0 1px #fff8}
 input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(#ffffff4d 0 0) center/100% 8px no-repeat;border-radius:9px}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:26px;border-radius:99px;background:#fff;box-shadow:0 2px 8px #0006;cursor:grab}
 input[type=range]::-moz-range-thumb{width:40px;height:26px;border:0;border-radius:99px;background:#fff}
+.mc canvas{display:block;width:100%;aspect-ratio:150/44;border-radius:18px;image-rendering:pixelated;margin-bottom:16px}
+.mc #mcMotd{white-space:pre-line;margin-top:4px;color:#ffffffd9;font-size:16px;overflow-wrap:anywhere}
+.now{display:flex;align-items:center;justify-content:space-between;gap:12px}.now button{flex:none;width:44px;height:44px;border-radius:50%;background:#ffffff2b;display:grid;place-items:center}.now button:hover{background:#ffffff47}.now svg{width:20px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.now button:disabled svg{animation:turn 1s linear infinite}@keyframes turn{to{rotate:360deg}}
+.addr{display:flex;align-items:center;gap:10px;margin-top:16px;padding:6px 6px 6px 20px;border-radius:99px;background:#0005}
+.addr code{flex:1;font:600 17px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:0;overflow-wrap:anywhere}
+.addr .chip{margin:0;flex:none}.mc #mcNote{margin-top:14px;font-size:16px}
+.who{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 0;padding:0}
+.who li{padding:4px 14px;border-radius:99px;background:#ffffff2b;font-size:15px;font-weight:500}
 .chip{min-height:44px;padding:0 20px;border-radius:99px;background:#fff;color:#000;font-weight:600;margin-top:10px}
 
 /* Page */
@@ -149,8 +157,8 @@ footer .wrap>p{margin:clamp(24px,4.4vw,60px) 0 40px;font-size:clamp(19px,2vw,24p
 .legal{margin-top:clamp(56px,8vw,96px);font-size:14px}
 .legal p{display:inline-block;padding:8px 18px;border-radius:22px;background:var(--deep)}
 @media(max-width:860px){.menu a:not(.brand){display:none}.menu{padding:0 12px}.menu .brand{padding:0}}
-@media(max-width:720px){.work,.tiles{grid-template-columns:minmax(0,1fr)}.job{border-radius:36px;min-height:620px}.cap{border-radius:24px}.dock{--s:clamp(38px,10.9vw,54px);gap:5px;padding:8px;height:calc(var(--s) + 16px);border-radius:22px}.tile{min-height:150px}h1{font-size:min(20.4vw,17svh);line-height:.94}h1 span{display:block}.drop{width:104px;height:104px;margin:-52px}}
-@media(max-width:560px){.brand em{display:none}.notch{width:104px}.body{padding-inline:20px}}
+@media(max-width:720px){.work,.tiles{grid-template-columns:minmax(0,1fr)}.job{border-radius:36px;min-height:620px}.cap{border-radius:24px}.dock{--s:clamp(30px,(100vw - 62px)/8,54px);gap:4px;padding:8px;height:calc(var(--s) + 16px);border-radius:22px}.tile{min-height:150px}h1{font-size:min(20.4vw,17svh);line-height:.94}h1 span{display:block}.drop{width:104px;height:104px;margin:-52px}}
+@media(max-width:560px){.addr{flex-wrap:wrap;border-radius:26px;padding:12px 6px 6px}.addr code{flex:1 0 100%;font-size:clamp(11px,3.5vw,16px);text-align:center}.addr .chip{flex:1}.brand em{display:none}.notch{width:104px}.body{padding-inline:20px}}
 .brand em{font-style:normal}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
@@ -210,7 +218,7 @@ footer .wrap>p{margin:clamp(24px,4.4vw,60px) 0 40px;font-size:clamp(19px,2vw,24p
     <a class="tile glass" data-lens="60" href="https://www.tiktok.com/@justamacuser" rel="me"><b>TikTok</b><small>Message @justamacuser</small></a>
     <a class="tile glass" data-lens="60" href="https://github.com/justamacuser" rel="me"><b>GitHub</b><small>See justamacuser's code</small></a>
   </div>
-  <div class="legal"><p>Just a Mac user is a personal site, not affiliated with Apple Inc. Mac is a trademark of Apple Inc.</p></div>
+  <div class="legal"><p>Just a Mac user is a personal site, not affiliated with Apple Inc., Mojang or Microsoft. Mac is a trademark of Apple Inc.</p></div>
 </div></footer>
 
 <script id="fs" type="x-shader">#version 300 es
@@ -485,6 +493,43 @@ const music=()=>{
  drawPlay()};
 const drawPlay=()=>{const b=$('#playB');if(!b)return;b.setAttribute('aria-label',playing?'Pause':'Play');b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${playing?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 3.500v17l14-8.500z'}"/></svg>`};
 
+/* ---------- Minecraft server: the app shows up in the Dock once addr is filled in ---------- */
+const mc={addr:'zesty-teal-bug.shockbyte.gg:25198',name:'My Minecraft server',note:'Java 1.21.1 with NeoForge. The whitelist is on, so message me to be added.'};
+let mcState={busy:true};
+// two status services: one sometimes misses a server that is up, so "offline" needs both to agree
+const mcAsk=async u=>{const r=await fetch(u+encodeURIComponent(mc.addr),{signal:AbortSignal.timeout(12000)});if(!r.ok)throw 0;const j=await r.json();if(typeof j.online!='boolean')throw 0;return j};
+const mcRead=async()=>{
+ let j=null;
+ for(const u of ['https://api.mcsrvstat.us/3/','https://api.mcstatus.io/v2/status/java/']){try{const r=await mcAsk(u);if(r.online||!j)j=r;if(r.online)break}catch{}}
+ if(!j)return mcState={err:true};
+ const m=j.motd?.clean,v=j.version;
+ return mcState={up:j.online,n:+j.players?.online||0,ver:String(v?.name_clean??v??''),motd:(Array.isArray(m)?m:String(m||'').split('\n')).map(l=>String(l).trim()).filter(Boolean).join('\n'),
+  who:(j.players?.list||[]).map(p=>String(p.name_clean??p.name??'')).filter(n=>/^[\w.*-]{2,20}$/.test(n)).slice(0,24)}};
+const mcLine=s=>s.busy?'Checking the server':s.err?"Couldn't check right now":!s.up?'Offline right now':s.n==0?'Online, nobody playing yet':`Online, ${s.n.toLocaleString()} playing`;
+const mcCopy=async b=>{let done=true;try{await navigator.clipboard.writeText(mc.addr)}catch{const r=document.createRange();r.selectNodeContents($('#mcAddr'));getSelection().removeAllRanges();getSelection().addRange(r);done=false}
+ b.textContent=done?'Copied':'Selected';setTimeout(()=>b.textContent='Copy',1800)};
+/* a small block world: day when the server is up, night when it isn't, one character per player */
+const mcWorld=c=>{
+ const x=c.getContext('2d'),w=c.width,h=c.height,g=30,px=(a,b,e,f,k)=>{x.fillStyle=k;x.fillRect(Math.round(a),Math.round(b),e,f)};
+ const top=i=>g-2*Math.round(1.6*Math.sin(i/2.3)+1.1*Math.sin(i/.9+2)); // height of each 6 px column
+ const shirts=['#17a5a5','#d8433b','#f2b632','#7d4be0','#3f7de8','#f07b2c','#e85a9b','#3aa845'],skin=['#c68e6d','#e6b794','#8a5a3c'];
+ let f=0;const step=()=>{
+  if(!c.isConnected)return clearInterval(id);
+  const up=mcState.up??!mcState.err;f++;
+  px(0,0,w,h,up?'#79b8ff':'#0a0f2e');
+  if(up){px(118,5,9,9,'#fff3a8');for(const [a,b,l] of [[10,6,18],[62,10,24],[128,17,16]]){const s=(a+f*.12)%(w+30)-30;px(s,b,l,3,'#fff');px(s+4,b-2,l-9,2,'#fff')}}
+  else{px(118,5,8,8,'#e9edff');for(let i=0;i<26;i++)px(hash(i,3)*w,hash(i,7)*20,1,1,'#fff')}
+  for(let i=0;i*6<w;i++){const y=top(i);for(let k=0;k<4;k++)for(let q=0;q<9;q++){const v=hash(i*4+k,q);px(i*6+k*1.5,y+q*2,2,2,q==0?(up?(v>.5?'#6fbf3f':'#5fae33'):(v>.5?'#24502a':'#1d4424')):q==1&&v>.6?(up?'#5fae33':'#1d4424'):up?(v>.7?'#a0714a':v>.3?'#8a5e3b':'#77502f'):(v>.7?'#3c2f3c':'#2f2433'))}}
+  for(const i of [3,20]){const y=top(i);px(i*6+1,y-9,3,9,up?'#6b4a2b':'#2a2030');for(const [a,b,e,k] of [[-4,-15,13,6],[-2,-18,9,3]])px(i*6+a,y+b,e,k,up?'#3f8f34':'#17382a')}
+  const n=Math.min(up?mcState.n||0:0,14);
+  for(let i=0;i<n;i++){const sp=.35+hash(i,2)*.4,span=w-10,d=(hash(i,1)*span*2+(calm?0:f*sp))%(span*2),a=d<span?d:span*2-d,y=top(Math.floor((a+2)/6)),s=calm?0:(f>>1)%2;
+   px(a,y-9,4,4,skin[i%3]);px(a,y-9,4,1,'#3b2616');px(a+(d<span?3:0),y-7,1,1,'#fff');px(a,y-5,4,3,shirts[i%8]);px(a+(s?0:1),y-2,1,2,'#2b3a8c');px(a+(s?3:2),y-2,1,2,'#2b3a8c')}
+ };
+ const id=setInterval(step,110);step()};
+const mcDraw=()=>{const s=mcState,e=$('#mcLine');if(!e)return;
+ e.textContent=mcLine(s);$('#mcMotd').textContent=s.err?'The status service may be busy. The server could still be up.':[s.motd,s.up&&s.ver&&'Java Edition '+s.ver].filter(Boolean).join('\n');
+ $('#mcWho').replaceChildren(...(s.who||[]).map(n=>Object.assign(document.createElement('li'),{textContent:n})));$('#mcAgain').disabled=!!s.busy;poke(60)};
+
 /* ---------- apps ---------- */
 const go={tiktok:'https://www.tiktok.com/@justamacuser',github:'https://github.com/justamacuser',space:'https://apps.apple.com/sa/app/space-for-business/id6842340240',scores:'https://github.com/justamacuser/Football-Scores-Droplet',droppy:'https://getdroppy.app'};
 const rows=l=>`<div class="rows">${l.map(([k,n,t,c])=>`<a href="${go[k]}"><span style="--c:${c}" aria-hidden="true">${n[0]}</span><div><b>${n}</b><small>${t}</small></div></a>`).join('')}</div>`;
@@ -497,14 +542,18 @@ const apps=[
  ['Music','#ff7a6b','#e8203c','<path d="M9 18V6l11-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/>',()=>`<div class="play"><button id="playB"></button><div><p class="big" id="tuneName">${keys[now][3]}</p></div></div><p>Your browser makes this up as it plays, so you won't hear it the same way twice. Change the wallpaper and the music changes too.</p>`,()=>{drawPlay();$('#playB').onclick=music}],
  ['Terminal','#5a5a66','#16161c','<path d="m5 7 5 5-5 5M13 17h6"/>',()=>`<div class="term"><pre id="log" aria-live="polite">Type help to see what works here.\n</pre><form><label for="cmd">~ %</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></form></div>`,b=>{
   const log=$('#log'),say=t=>{log.textContent+=t+'\n';b.scrollTop=1e6},past=[];let at=0;
-  const does={help:()=>'about      who I am\nwork       what I make\nopen NAME  '+Object.keys(go).join(', ')+'\nscene NAME '+Object.keys(scenes).join(', ')+'\nplay       start or stop the music\ndate       right now\nclear      empty this window\nexit       close it',
+  const does={help:()=>'about      who I am\nwork       what I make\nopen NAME  '+Object.keys(go).join(', ')+'\nscene NAME '+Object.keys(scenes).join(', ')+(mc.addr?'\nserver     my Minecraft server':'')+'\nplay       start or stop the music\ndate       right now\nclear      empty this window\nexit       close it',
    about:()=>"Just a Mac user who loves Apple.\nI design apps and build small things for the Mac.",work:()=>'Space for business  (open space)\nFootball Scores     (open scores)',ls:()=>'about  work  links  wallpapers  music',whoami:()=>'A visitor. Hi!',date:()=>new Date().toLocaleString(),
-   play:()=>{music();return playing?'Playing. Type play again to stop.':'Stopped.'},clear:()=>{log.textContent='';return null},exit:()=>{shut();return null},sudo:()=>"Nice try. It's my Mac.",
+   play:()=>{music();return playing?'Playing. Type play again to stop.':'Stopped.'},clear:()=>{log.textContent='';return null},exit:()=>{shut();return null},server:()=>{if(!mc.addr)return 'No server yet.';mcRead().then(s=>{if(log.isConnected)say(mcLine(s))});return mc.addr},sudo:()=>"Nice try. It's my Mac.",
    open:a=>{if(!go[a])return 'Open what? Try: '+Object.keys(go).join(', ');setTimeout(()=>location.href=go[a],400);return 'Opening '+a},scene:a=>{if(!Object.hasOwn(scenes,a||''))return 'Pick one: '+Object.keys(scenes).join(', ');show(a,$('#win'));return 'Wallpaper set to '+a}};
   const inp=$('#cmd');b.querySelector('form').onsubmit=e=>{e.preventDefault();const v=inp.value.trim();inp.value='';if(!v)return;past.push(v);at=past.length;log.textContent+='~ % '+v+'\n';const [c,a]=v.toLowerCase().split(/\s+/),r=Object.hasOwn(does,c)?does[c](a):`${c}: not found. Type help.`;if(r!=null)say(r)};
   inp.onkeydown=e=>{if(e.key=='ArrowUp'||e.key=='ArrowDown'){e.preventDefault();at=clamp(at+(e.key=='ArrowUp'?-1:1),0,past.length);inp.value=past[at]||''}};
   if(matchMedia('(hover:hover)').matches)setTimeout(()=>inp.focus({preventScroll:true}),450)}],
- ['Glass','#cfd4ff','#7d86d8','<path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3zM9 15a3 3 0 0 0 3 3"/>',()=>`<div class="set">${[['bend','Bend',0,2.2],['frost','Frost',0,1],['tint','Tint',.82,1.25]].map(([k,n,a,b])=>`<label for="k-${k}">${n}<input type="range" id="k-${k}" data-k="${k}" min="${a}" max="${b}" step=".01" value="${knob[k]}"></label>`).join('')}<button class="chip" id="reset">Reset</button></div>`,b=>{b.oninput=e=>{const k=e.target.dataset.k;if(k){knob[k]=+e.target.value;poke(50)}};$('#reset').onclick=()=>{Object.assign(knob,{bend:1,frost:1,tint:1});b.querySelectorAll('[data-k]').forEach(i=>i.value=1);poke(50)}}]];
+ mc.addr&&['Minecraft','#86d14f','#3f7d22','<path d="m12 3 8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>',()=>`<div class="mc"><canvas id="mcWorld" width="150" height="44" aria-hidden="true"></canvas><div class="now"><p class="big" id="mcLine" role="status"></p><button id="mcAgain" aria-label="Check again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 6.300M20 5v6h-6"/></svg></button></div><p id="mcMotd"></p><ul class="who" id="mcWho" aria-label="Playing now"></ul><div class="addr"><code id="mcAddr"></code><button class="chip" id="mcCopy">Copy</button></div><p id="mcNote"></p></div>`,()=>{
+  $('#winT').textContent=mc.name;$('#mcAddr').textContent=mc.addr;$('#mcNote').textContent=mc.note;const box=$('#mcWorld'),check=async quiet=>{if(quiet!==true){mcState={...mcState,busy:true};mcDraw()}await mcRead();if(box.isConnected){mcDraw();if(!moved)settle()}};
+  $('#mcCopy').onclick=e=>mcCopy(e.target);$('#mcAgain').onclick=check;mcWorld(box);check();
+  const again=setInterval(()=>box.isConnected?cur>=0&&!document.hidden&&check(true):clearInterval(again),120000)}],
+ ['Glass','#cfd4ff','#7d86d8','<path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3zM9 15a3 3 0 0 0 3 3"/>',()=>`<div class="set">${[['bend','Bend',0,2.2],['frost','Frost',0,1],['tint','Tint',.82,1.25]].map(([k,n,a,b])=>`<label for="k-${k}">${n}<input type="range" id="k-${k}" data-k="${k}" min="${a}" max="${b}" step=".01" value="${knob[k]}"></label>`).join('')}<button class="chip" id="reset">Reset</button></div>`,b=>{b.oninput=e=>{const k=e.target.dataset.k;if(k){knob[k]=+e.target.value;poke(50)}};$('#reset').onclick=()=>{Object.assign(knob,{bend:1,frost:1,tint:1});b.querySelectorAll('[data-k]').forEach(i=>i.value=1);poke(50)}}]].filter(Boolean);
 const dock=$('#dock'),win=$('#win');
 dock.innerHTML=apps.map(a=>`<button aria-label="${a[0]}" aria-expanded="false" style="--a:${a[1]};--b:${a[2]}"><svg viewBox="0 0 24 24" aria-hidden="true">${a[3]}</svg></button>`).join('');
 const db=[...dock.children];let cur=-1,moved=false;
